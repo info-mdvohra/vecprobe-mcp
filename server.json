@@ -1,0 +1,58 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.info-mdvohra/vecprobe-mcp",
+  "description": "Read-only MCP server for debugging and regression-testing existing vector stores (pgvector) and RAG pipelines with deterministic IR metrics.",
+  "repository": {
+    "url": "https://github.com/info-mdvohra/vecprobe-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "vecprobe-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "VECPROBE_DSN",
+          "description": "Read-only PostgreSQL connection string for the target pgvector database.",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "VECPROBE_EMBEDDING_PROVIDER",
+          "description": "Embedding provider: none, ollama, or openai.",
+          "isRequired": false,
+          "default": "none"
+        },
+        {
+          "name": "VECPROBE_EMBEDDING_MODEL",
+          "description": "Embedding model name when using ollama or openai.",
+          "isRequired": false
+        },
+        {
+          "name": "VECPROBE_EMBEDDING_API_KEY",
+          "description": "API key for OpenAI-compatible embedding endpoints.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "VECPROBE_MASK_PII",
+          "description": "Set to true to mask emails, phone numbers, and API keys in returned chunks.",
+          "isRequired": false,
+          "default": "false"
+        }
+      ]
+    }
+  ]
+}

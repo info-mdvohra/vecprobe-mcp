@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vecprobe-mcp"
+version = "0.1.0"
+description = "Read-only MCP server for debugging and regression-testing existing vector stores and RAG pipelines."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Mohammad Vohra" },
+]
+keywords = ["mcp", "rag", "pgvector", "vector-database", "evaluation", "debugging"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "mcp>=2.0",
+    "pydantic>=2.7",
+    "sqlglot>=25.0",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+pgvector = [
+    "psycopg[binary]>=3.2",
+    "pgvector>=0.5.1",
+]
+qdrant = [
+    "qdrant-client>=1.12",
+]
+chroma = [
+    "chromadb>=0.6",
+]
+ollama = []
+cli = []
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+all = [
+    "vecprobe-mcp[pgvector,qdrant,chroma,ollama,cli]",
+]
+
+[project.scripts]
+vecprobe = "vecprobe.cli:main"
+vecprobe-mcp = "vecprobe.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/info-mdvohra/vecprobe-mcp"
+Repository = "https://github.com/info-mdvohra/vecprobe-mcp"
+Issues = "https://github.com/info-mdvohra/vecprobe-mcp/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vecprobe"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-ra"
