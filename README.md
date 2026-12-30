@@ -18,6 +18,25 @@ Most vector-DB MCPs treat **RAG as a tool** (letting agents upsert/search docume
 
 ---
 
+## Architecture
+
+![vecprobe-mcp v0.1 Architecture](docs/Architecture.webp)
+
+*(Editable source: [docs/architecture.drawio](docs/architecture.drawio))*
+
+### How It Works
+`vecprobe-mcp` is organized into three clean, decoupled layers:
+1. **Clients & Execution Surfaces:** Coding agents connect over `stdio` (`uvx`), remote/VPC teams connect over stateless Streamable HTTP (`Origin` allowlist + Bearer auth), and CI pipelines run the same engine via `vecprobe bench` against local JSON/YAML golden sets and `.vecprobe/runs.db`.
+2. **Stateless MCP Server, Safety & Pure-Python Engine:** Built on **MCP Python SDK v2 (`MCPServer`, `2026-07-28` spec)**, every call passes through `safety.py` (`sqlglot` AST validation, `<untrusted_chunk_data>` framing, `max_chars` budget, opt-in PII masking) before reaching pure-Python diagnostic rules (`pgvector_rules.py`, `heuristics.py`, `metrics.py`).
+3. **Pluggable Adapter Layer:** All database I/O sits behind `VectorStoreAdapter` (`adapters/base.py`). v0.1 implements `PgVectorAdapter` using `psycopg3` with `default_transaction_read_only = on` and transaction-local `statement_timeout`, keeping v0.2 (`Qdrant`, `Chroma`) drop-in ready.
+
+### Why This Architecture Is Effective
+- **Zero lock-in & zero heavy dependencies:** Core evaluation, heuristics, and `pgvector` rule checks are pure Python (no PyTorch), so `uvx` startup is fast and unit tests run in milliseconds without a database.
+- **Safe on staging & read-replicas:** Defense-in-depth combines least-privileged DB roles, `sqlglot` AST blocking, transaction-local timeouts, and prompt-injection XML boundaries.
+- **One engine for interactive debugging + CI:** Coding agents and GitHub Actions merge gates share the exact same IR metrics (`Precision@k`, `Recall@k`, `Hit@k`, `MRR`, `nDCG@k`) and SQLite diff history.
+
+---
+
 ## Quickstart (`stdio` via `uvx`)
 
 Add this to Cursor, Claude Code, Claude Desktop, or Antigravity:
