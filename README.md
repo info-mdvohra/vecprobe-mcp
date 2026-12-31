@@ -37,6 +37,12 @@ Most vector-DB MCPs treat **RAG as a tool** (letting agents upsert/search docume
 
 ---
 
+## Benchmarks & Visual Proof
+
+![vecprobe-mcp Benchmarks & Recall Proof](docs/benchmark.svg)
+
+---
+
 ## Quickstart (`stdio` via `uvx`)
 
 Add this to Cursor, Claude Code, Claude Desktop, or Antigravity:
