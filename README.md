@@ -179,6 +179,18 @@ docker run -d -p 8080:8080 \
 
 ---
 
+## How `vecprobe-mcp` Compares to Existing MCPs
+
+| MCP / Tool | Primary Job | Gap `vecprobe-mcp` Fills |
+| :--- | :--- | :--- |
+| **Postgres MCP Pro** (`crystaldba/postgres-mcp`) | General PostgreSQL DBA (`EXPLAIN`, `hypopg`, `pg_stat_statements`) | Relational SQL only — no `pgvector` `1.0.0`/`0.8.x` rules, `audit_ann_recall`, chunk flags, or IR evals |
+| **`vecscope-mcp`** (`076923/vecscope`) | Embedding geometry & recall sweeps (`.npy`, `.parquet`, stores) | No live Postgres `EXPLAIN`, `pgvector` CVE/opclass checks, chunk-boundary heuristics, or `sqlglot` guard |
+| **`rag-eval-mcp`** (`sahariya-divyansh/rag-eval-mcp`) | Local RAG hit-rate & MRR evaluation | No live vector-DB probing, miss triage (`INDEX_RECALL_LOSS` / `FILTER_CROWDING`), or SQLite diffs |
+| **Qdrant / Chroma / `pgvector` Memory MCPs** | Agent memory & CRUD (`qdrant-store`/`find`, `chroma-mcp`) | Built to *use* RAG as memory, not to audit or regression-test an existing RAG pipeline |
+| **LangSmith Remote MCP / `debug-doctor-mcp`** | LLM app trace observability / static playbook Q&A | Trace-level or static Q&A — does not inspect live vector indexes or run ANN vs exact recall checks |
+
+---
+
 ## Local Development & Testing
 
 ```bash
